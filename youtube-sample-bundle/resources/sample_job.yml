@@ -1,0 +1,15 @@
+resources:
+  jobs:
+    sample_yt_job:
+      name: sample yt job
+      tasks:
+        - task_key: job_task_1
+          notebook_task:
+            notebook_path: ../src/notebooks/sample_yt.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/ashvinilanjewar2@gmail.com
+
+
