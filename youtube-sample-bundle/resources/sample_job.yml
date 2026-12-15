@@ -6,6 +6,9 @@ resources:
         - task_key: job_task_1
           notebook_task:
             notebook_path: ../src/notebooks/sample_yt.ipynb
+            base_parameters:
+              catalog_name: ${var.catalog_name}
+              schema_name: ${var.schema_name}
             source: WORKSPACE
       queue:
         enabled: true

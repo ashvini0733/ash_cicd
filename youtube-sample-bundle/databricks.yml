@@ -6,6 +6,16 @@ include:
   - resources/*.yml
   - resources/*/*.yml
 
+variables:
+  catalog_name:
+    description: 'catalog name of the project'
+    default: 'agent'
+
+  schema_name:
+    description: 'schema name of the project'
+    default: 'bronze'
+
+      
 targets:
   # The 'dev' target, for development purposes. This target is the default.
   dev:
@@ -13,6 +23,11 @@ targets:
     default: true
     workspace:
       host: https://dbc-200bf14f-a53d.cloud.databricks.com
+      root_path: /Users/ashvinilanjewar2@gmail.com/github_actions
+      
+    variables: 
+      catalog_name: "agent_dev"
+      schema_name: "brnze_dev"
 
   # The 'prod' target, used for production deployment.
   prod:
@@ -21,6 +36,10 @@ targets:
       host: https://dbc-200bf14f-a53d.cloud.databricks.com
       # We always use /Users/ashvinilanjewar2@gmail.com for all resources to make sure we only have a single copy.
       root_path: /Users/ashvinilanjewar2@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables: 
+      catalog_name: "agent-prod"
+      schema_name: "brnze_prod"
+
     run_as:
       # This runs as ashvinilanjewar2@gmail.com in production. We could also use a service principal here,
       # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
